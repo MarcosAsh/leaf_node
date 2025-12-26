@@ -1,0 +1,28 @@
+# Plant Care App - ML Training Dependencies (TensorFlow - Linux)
+# For Arch Linux with Intel Core Ultra 7 155H
+# Tested with Python 3.10/3.11
+
+# Core ML - TensorFlow
+tensorflow>=2.15.0
+
+# Data handling
+numpy>=1.24.0
+pandas>=2.0.0
+Pillow>=10.0.0
+scikit-learn>=1.3.0
+opencv-python>=4.8.0
+
+# Visualization & monitoring
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tqdm>=4.65.0
+
+# Model conversion (for iOS)
+coremltools>=7.0
+
+# Dataset download
+kagglehub>=0.1.0
+requests>=2.31.0
+
+# Utilities
+pyyaml>=6.0
