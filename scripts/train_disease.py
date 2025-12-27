@@ -213,7 +213,7 @@ def load_dataset(
         img = tf.io.read_file(path)
         img = tf.image.decode_jpeg(img, channels=3)
         img = tf.image.resize(img, [input_size, input_size])
-        img = tf.cast(img, tf.float32) / 255.0  # Normalize to [0, 1]
+        img = tf.cast(img, tf.float32) 
         return img, label
 
     def create_dataset(paths, labels, shuffle=False, augment=False):
