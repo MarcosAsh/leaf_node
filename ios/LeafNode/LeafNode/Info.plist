@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>LeafNode needs camera access to photograph your plant's leaves for disease detection.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>LeafNode needs photo library access to select images of your plants for analysis.</string>
+</dict>
+</plist>
