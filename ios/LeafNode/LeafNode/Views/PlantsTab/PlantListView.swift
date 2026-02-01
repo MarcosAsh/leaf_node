@@ -37,6 +37,15 @@ struct PlantListView: View {
             }
             .navigationTitle("Plants")
             .searchable(text: $searchText, prompt: "Search plants...")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        PlantMindMapView(database: database)
+                    } label: {
+                        Image(systemName: "circle.grid.cross")
+                    }
+                }
+            }
             .onAppear {
                 if plants.isEmpty {
                     plants = database.getAllPlants()

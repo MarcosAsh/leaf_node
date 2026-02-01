@@ -18,15 +18,28 @@ class DatabaseService: ObservableObject {
             return
         }
 
-        // Copy to documents directory for read access (bundle is read-only)
+        // Copy to documents directory (bundle is read-only, and we need write for WAL mode)
         let documentsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let destPath = documentsPath.appendingPathComponent("plantcare.sqlite").path
+        let destURL = documentsPath.appendingPathComponent("plantcare.sqlite")
+        let destPath = destURL.path
 
-        if !FileManager.default.fileExists(atPath: destPath) {
-            try? FileManager.default.copyItem(atPath: dbPath, toPath: destPath)
+        // Always copy fresh from bundle to get latest data
+        if FileManager.default.fileExists(atPath: destPath) {
+            try? FileManager.default.removeItem(at: destURL)
+            // Also remove WAL and SHM files if they exist
+            try? FileManager.default.removeItem(at: documentsPath.appendingPathComponent("plantcare.sqlite-wal"))
+            try? FileManager.default.removeItem(at: documentsPath.appendingPathComponent("plantcare.sqlite-shm"))
         }
 
-        if sqlite3_open_v2(destPath, &db, SQLITE_OPEN_READONLY, nil) != SQLITE_OK {
+        do {
+            try FileManager.default.copyItem(atPath: dbPath, toPath: destPath)
+        } catch {
+            print("Failed to copy database: \(error)")
+            return
+        }
+
+        // Open with read-write access to allow WAL mode
+        if sqlite3_open_v2(destPath, &db, SQLITE_OPEN_READWRITE, nil) != SQLITE_OK {
             print("Failed to open database: \(String(cString: sqlite3_errmsg(db)))")
             db = nil
         }

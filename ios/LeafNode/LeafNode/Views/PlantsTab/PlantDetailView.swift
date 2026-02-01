@@ -5,6 +5,9 @@ struct PlantDetailView: View {
     @ObservedObject var database: DatabaseService
     @State private var care: PlantCare?
 
+    // Vibrant leaf green
+    private let leafGreen = Color(red: 0.2, green: 0.65, blue: 0.4)
+
     var body: some View {
         ScrollView {
             if let care = care {
@@ -112,7 +115,7 @@ struct PlantDetailView: View {
 
                     // Fertilizer
                     if let f = care.fertilizer {
-                        CareCard(title: "Fertilizer", icon: "leaf.arrow.triangle.circlepath", color: .green) {
+                        CareCard(title: "Fertilizer", icon: "leaf.arrow.triangle.circlepath", color: leafGreen) {
                             InfoRow(label: "Frequency", value: f.frequency)
                             InfoRow(label: "Type", value: f.type)
                             if let npk = f.npkRatio {

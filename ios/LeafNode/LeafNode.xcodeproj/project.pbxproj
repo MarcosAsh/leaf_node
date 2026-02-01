@@ -3,10 +3,13 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A174E052F2D6A8F00D358C4 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A174E042F2D6A8F00D358C4 /* WidgetKit.framework */; };
+		1A174E072F2D6A8F00D358C4 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A174E062F2D6A8F00D358C4 /* SwiftUI.framework */; };
+		1A174E182F2D6A9100D358C4 /* LeafNodeWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1A174E022F2D6A8F00D358C4 /* LeafNodeWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A100000100000001 /* LeafNodeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000100000001 /* LeafNodeApp.swift */; };
 		A100000200000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000200000002 /* ContentView.swift */; };
 		A100000300000003 /* Plant.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000300000003 /* Plant.swift */; };
@@ -22,9 +25,57 @@
 		A100001300000013 /* CareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001300000013 /* CareCard.swift */; };
 		A100001400000014 /* ConfidenceBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001400000014 /* ConfidenceBadge.swift */; };
 		A100001500000015 /* plantcare.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = B100001500000015 /* plantcare.sqlite */; };
+		A100001700000017 /* DiagnosisHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001700000017 /* DiagnosisHistory.swift */; };
+		A100001800000018 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001800000018 /* AppSettings.swift */; };
+		A100001900000019 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100001900000019 /* HistoryView.swift */; };
+		A100002000000020 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100002000000020 /* SettingsView.swift */; };
+		A100002100000021 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100002100000021 /* OnboardingView.swift */; };
+		A100002200000022 /* PlantMindMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100002200000022 /* PlantMindMapView.swift */; };
+		A100003000000030 /* MyGarden.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003000000030 /* MyGarden.swift */; };
+		A100003100000031 /* CareReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003100000031 /* CareReminder.swift */; };
+		A100003200000032 /* TreatmentLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003200000032 /* TreatmentLog.swift */; };
+		A100003300000033 /* okr.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003300000033 /* okr.swift */; };
+		A100003400000034 /* ReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003400000034 /* ReminderService.swift */; };
+		A100003500000035 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003500000035 /* WeatherService.swift */; };
+		A100003600000036 /* MyGardenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003600000036 /* MyGardenView.swift */; };
+		A100003700000037 /* MyPlantDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003700000037 /* MyPlantDetailView.swift */; };
+		A100003800000038 /* AddPlantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003800000038 /* AddPlantView.swift */; };
+		A100003900000039 /* RemindersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100003900000039 /* RemindersView.swift */; };
+		A100004000000040 /* TreatmentTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004000000040 /* TreatmentTrackerView.swift */; };
+		A100004100000041 /* TreatmentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004100000041 /* TreatmentDetailView.swift */; };
+		A100004200000042 /* WeatherDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004200000042 /* WeatherDetailView.swift */; };
+		A100004300000043 /* WeatherBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004300000043 /* WeatherBannerView.swift */; };
+		A100004400000044 /* PhotoComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100004400000044 /* PhotoComparisonView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		1A174E162F2D6A9100D358C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F100000500000005 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A174E012F2D6A8F00D358C4;
+			remoteInfo = LeafNodeWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1A174E192F2D6A9100D358C4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1A174E182F2D6A9100D358C4 /* LeafNodeWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		1A174E022F2D6A8F00D358C4 /* LeafNodeWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LeafNodeWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A174E042F2D6A8F00D358C4 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		1A174E062F2D6A8F00D358C4 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		B100000100000001 /* LeafNodeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeafNodeApp.swift; sourceTree = "<group>"; };
 		B100000200000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		B100000300000003 /* Plant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plant.swift; sourceTree = "<group>"; };
@@ -41,10 +92,54 @@
 		B100001400000014 /* ConfidenceBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfidenceBadge.swift; sourceTree = "<group>"; };
 		B100001500000015 /* plantcare.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = plantcare.sqlite; sourceTree = "<group>"; };
 		B100001600000016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B100001700000017 /* DiagnosisHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosisHistory.swift; sourceTree = "<group>"; };
+		B100001800000018 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		B100001900000019 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		B100002000000020 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B100002100000021 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		B100002200000022 /* PlantMindMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantMindMapView.swift; sourceTree = "<group>"; };
+		B100003000000030 /* MyGarden.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyGarden.swift; sourceTree = "<group>"; };
+		B100003100000031 /* CareReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareReminder.swift; sourceTree = "<group>"; };
+		B100003200000032 /* TreatmentLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreatmentLog.swift; sourceTree = "<group>"; };
+		B100003300000033 /* okr.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = okr.swift; sourceTree = "<group>"; };
+		B100003400000034 /* ReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderService.swift; sourceTree = "<group>"; };
+		B100003500000035 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		B100003600000036 /* MyGardenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyGardenView.swift; sourceTree = "<group>"; };
+		B100003700000037 /* MyPlantDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPlantDetailView.swift; sourceTree = "<group>"; };
+		B100003800000038 /* AddPlantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPlantView.swift; sourceTree = "<group>"; };
+		B100003900000039 /* RemindersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersView.swift; sourceTree = "<group>"; };
+		B100004000000040 /* TreatmentTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreatmentTrackerView.swift; sourceTree = "<group>"; };
+		B100004100000041 /* TreatmentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreatmentDetailView.swift; sourceTree = "<group>"; };
+		B100004200000042 /* WeatherDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherDetailView.swift; sourceTree = "<group>"; };
+		B100004300000043 /* WeatherBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherBannerView.swift; sourceTree = "<group>"; };
+		B100004400000044 /* PhotoComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoComparisonView.swift; sourceTree = "<group>"; };
 		C100000100000001 /* LeafNode.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LeafNode.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1A174E1C2F2D6A9100D358C4 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1A174E012F2D6A8F00D358C4 /* LeafNodeWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		1A174E082F2D6A8F00D358C4 /* LeafNodeWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (1A174E1C2F2D6A9100D358C4 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = LeafNodeWidget; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		1A174DFF2F2D6A8F00D358C4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A174E072F2D6A8F00D358C4 /* SwiftUI.framework in Frameworks */,
+				1A174E052F2D6A8F00D358C4 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D100000100000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -55,10 +150,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1A174E032F2D6A8F00D358C4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1A174E042F2D6A8F00D358C4 /* WidgetKit.framework */,
+				1A174E062F2D6A8F00D358C4 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		E100000100000001 = {
 			isa = PBXGroup;
 			children = (
 				E100000200000002 /* LeafNode */,
+				1A174E082F2D6A8F00D358C4 /* LeafNodeWidget */,
+				1A174E032F2D6A8F00D358C4 /* Frameworks */,
 				E100000900000009 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -83,6 +189,12 @@
 				B100000300000003 /* Plant.swift */,
 				B100000400000004 /* Disease.swift */,
 				B100000500000005 /* ClassificationResult.swift */,
+				B100001700000017 /* DiagnosisHistory.swift */,
+				B100001800000018 /* AppSettings.swift */,
+				B100003000000030 /* MyGarden.swift */,
+				B100003100000031 /* CareReminder.swift */,
+				B100003200000032 /* TreatmentLog.swift */,
+				B100003300000033 /* okr.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -93,6 +205,8 @@
 				B100000600000006 /* DatabaseService.swift */,
 				B100000700000007 /* PlantClassifier.swift */,
 				B100000800000008 /* CameraService.swift */,
+				B100003400000034 /* ReminderService.swift */,
+				B100003500000035 /* WeatherService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -101,7 +215,11 @@
 			isa = PBXGroup;
 			children = (
 				E100000600000006 /* DiagnoseTab */,
+				E10000E00000000E /* GardenTab */,
+				E10000B00000000B /* HistoryTab */,
 				E100000700000007 /* PlantsTab */,
+				E10000C00000000C /* SettingsTab */,
+				E10000D00000000D /* Onboarding */,
 				E10000A00000000A /* Components */,
 			);
 			path = Views;
@@ -121,6 +239,7 @@
 			children = (
 				B100001100000011 /* PlantListView.swift */,
 				B100001200000012 /* PlantDetailView.swift */,
+				B100002200000022 /* PlantMindMapView.swift */,
 			);
 			path = PlantsTab;
 			sourceTree = "<group>";
@@ -137,6 +256,7 @@
 			isa = PBXGroup;
 			children = (
 				C100000100000001 /* LeafNode.app */,
+				1A174E022F2D6A8F00D358C4 /* LeafNodeWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -146,13 +266,75 @@
 			children = (
 				B100001300000013 /* CareCard.swift */,
 				B100001400000014 /* ConfidenceBadge.swift */,
+				B100004300000043 /* WeatherBannerView.swift */,
+				B100004400000044 /* PhotoComparisonView.swift */,
 			);
 			path = Components;
+			sourceTree = "<group>";
+		};
+		E10000B00000000B /* HistoryTab */ = {
+			isa = PBXGroup;
+			children = (
+				B100001900000019 /* HistoryView.swift */,
+			);
+			path = HistoryTab;
+			sourceTree = "<group>";
+		};
+		E10000C00000000C /* SettingsTab */ = {
+			isa = PBXGroup;
+			children = (
+				B100002000000020 /* SettingsView.swift */,
+			);
+			path = SettingsTab;
+			sourceTree = "<group>";
+		};
+		E10000D00000000D /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				B100002100000021 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		E10000E00000000E /* GardenTab */ = {
+			isa = PBXGroup;
+			children = (
+				B100003600000036 /* MyGardenView.swift */,
+				B100003700000037 /* MyPlantDetailView.swift */,
+				B100003800000038 /* AddPlantView.swift */,
+				B100003900000039 /* RemindersView.swift */,
+				B100004000000040 /* TreatmentTrackerView.swift */,
+				B100004100000041 /* TreatmentDetailView.swift */,
+				B100004200000042 /* WeatherDetailView.swift */,
+			);
+			path = GardenTab;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1A174E012F2D6A8F00D358C4 /* LeafNodeWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A174E1D2F2D6A9100D358C4 /* Build configuration list for PBXNativeTarget "LeafNodeWidgetExtension" */;
+			buildPhases = (
+				1A174DFE2F2D6A8F00D358C4 /* Sources */,
+				1A174DFF2F2D6A8F00D358C4 /* Frameworks */,
+				1A174E002F2D6A8F00D358C4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				1A174E082F2D6A8F00D358C4 /* LeafNodeWidget */,
+			);
+			name = LeafNodeWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = LeafNodeWidgetExtension;
+			productReference = 1A174E022F2D6A8F00D358C4 /* LeafNodeWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		F100000100000001 /* LeafNode */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F100000400000004 /* Build configuration list for PBXNativeTarget "LeafNode" */;
@@ -160,10 +342,12 @@
 				F100000200000002 /* Sources */,
 				D100000100000001 /* Frameworks */,
 				F100000300000003 /* Resources */,
+				1A174E192F2D6A9100D358C4 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				1A174E172F2D6A9100D358C4 /* PBXTargetDependency */,
 			);
 			name = LeafNode;
 			productName = LeafNode;
@@ -177,9 +361,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
+				LastSwiftUpdateCheck = 2620;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
+					1A174E012F2D6A8F00D358C4 = {
+						CreatedOnToolsVersion = 26.2;
+					};
 					F100000100000001 = {
 						CreatedOnToolsVersion = 15.0;
 					};
@@ -200,11 +387,19 @@
 			projectRoot = "";
 			targets = (
 				F100000100000001 /* LeafNode */,
+				1A174E012F2D6A8F00D358C4 /* LeafNodeWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1A174E002F2D6A8F00D358C4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F100000300000003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -216,6 +411,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1A174DFE2F2D6A8F00D358C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F100000200000002 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -234,12 +436,104 @@
 				A100001200000012 /* PlantDetailView.swift in Sources */,
 				A100001300000013 /* CareCard.swift in Sources */,
 				A100001400000014 /* ConfidenceBadge.swift in Sources */,
+				A100001700000017 /* DiagnosisHistory.swift in Sources */,
+				A100001800000018 /* AppSettings.swift in Sources */,
+				A100001900000019 /* HistoryView.swift in Sources */,
+				A100002000000020 /* SettingsView.swift in Sources */,
+				A100002100000021 /* OnboardingView.swift in Sources */,
+				A100002200000022 /* PlantMindMapView.swift in Sources */,
+				A100003000000030 /* MyGarden.swift in Sources */,
+				A100003100000031 /* CareReminder.swift in Sources */,
+				A100003200000032 /* TreatmentLog.swift in Sources */,
+				A100003300000033 /* okr.swift in Sources */,
+				A100003400000034 /* ReminderService.swift in Sources */,
+				A100003500000035 /* WeatherService.swift in Sources */,
+				A100003600000036 /* MyGardenView.swift in Sources */,
+				A100003700000037 /* MyPlantDetailView.swift in Sources */,
+				A100003800000038 /* AddPlantView.swift in Sources */,
+				A100003900000039 /* RemindersView.swift in Sources */,
+				A100004000000040 /* TreatmentTrackerView.swift in Sources */,
+				A100004100000041 /* TreatmentDetailView.swift in Sources */,
+				A100004200000042 /* WeatherDetailView.swift in Sources */,
+				A100004300000043 /* WeatherBannerView.swift in Sources */,
+				A100004400000044 /* PhotoComparisonView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		1A174E172F2D6A9100D358C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A174E012F2D6A8F00D358C4 /* LeafNodeWidgetExtension */;
+			targetProxy = 1A174E162F2D6A9100D358C4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		1A174E1A2F2D6A9100D358C4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LeafNodeWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LeafNodeWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leafnode.app.LeafNodeWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1A174E1B2F2D6A9100D358C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LeafNodeWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LeafNodeWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leafnode.app.LeafNodeWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		G100000100000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -292,7 +586,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -348,7 +642,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -367,7 +661,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LeafNode/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LeafNode;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "LeafNode needs camera access to photograph your plant's leaves for disease detection.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "LeafNode needs photo library access to select images of your plants for analysis.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -398,7 +692,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LeafNode/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LeafNode;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "LeafNode needs camera access to photograph your plant's leaves for disease detection.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "LeafNode needs photo library access to select images of your plants for analysis.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -422,11 +716,11 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F100000600000006 /* Build configuration list for PBXProject "LeafNode" */ = {
+		1A174E1D2F2D6A9100D358C4 /* Build configuration list for PBXNativeTarget "LeafNodeWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				G100000100000001 /* Debug */,
-				G100000200000002 /* Release */,
+				1A174E1A2F2D6A9100D358C4 /* Debug */,
+				1A174E1B2F2D6A9100D358C4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -440,8 +734,16 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		F100000600000006 /* Build configuration list for PBXProject "LeafNode" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G100000100000001 /* Debug */,
+				G100000200000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = F100000500000005 /* Project object */;
 }

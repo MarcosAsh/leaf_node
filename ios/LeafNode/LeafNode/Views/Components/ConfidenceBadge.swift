@@ -3,8 +3,11 @@ import SwiftUI
 struct ConfidenceBadge: View {
     let confidence: Float
 
+    // Vibrant leaf green
+    private let leafGreen = Color(red: 0.2, green: 0.65, blue: 0.4)
+
     var confidenceColor: Color {
-        if confidence > 0.8 { return .green }
+        if confidence > 0.8 { return leafGreen }
         if confidence > 0.5 { return .orange }
         return .red
     }

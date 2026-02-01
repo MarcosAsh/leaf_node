@@ -1,223 +1,126 @@
-# 🌱 Plant Care App - ML Training Pipeline
+# LeafNode
 
-Open-source plant identification and disease detection for iOS.
+AI-powered plant disease detection for houseplants and garden plants.
 
 **No ads. No subscriptions. No data collection. Works offline.**
 
-## Overview
+## Features
 
-This repository contains the ML training pipeline for:
+- **Disease Detection** - ML-powered diagnosis from leaf photos
+- **My Garden** - Track your plants and their health
+- **Care Reminders** - Notifications for watering, fertilizing
+- **Treatment Tracker** - Log treatments and track recovery
+- **Weather Integration** - Care tips based on local weather (cached offline)
+- **Plant Encyclopedia** - Browse plants and common diseases
+- **Disease Mind Map** - Visual disease exploration
 
-1. **Disease Detection** - Identifies plant diseases from leaf photos (PlantVillage dataset)
-2. **Species Identification** - Identifies plant species (PlantNet dataset)
+## Screenshots
 
-Models are trained in TensorFlow and converted to Core ML for on-device inference on iOS.
-
-## Expected Accuracy
-
-| Model | Top-1 Accuracy | Top-5 Accuracy | Model Size |
-|-------|---------------|----------------|------------|
-| Disease Detection | 95-98% | 99%+ | ~15 MB |
-| Species ID | 70-85% | 90-95% | ~20 MB |
+*Coming soon*
 
 ## Project Structure
 
 ```
-plant-care-app/
-├── configs/
-│   └── config.yaml          # Training configuration
-├── data/
-│   ├── plantvillage/        # Disease detection dataset
-│   └── plantnet/            # Species identification dataset
-├── models/
-│   ├── disease_best.keras   # Trained disease model
-│   ├── species_best.keras   # Trained species model
-│   ├── DiseaseClassifier.mlmodel  # iOS-ready disease model
-│   └── SpeciesClassifier.mlmodel  # iOS-ready species model
+leaf_node-2/
+├── ios/LeafNode/           # iOS app (SwiftUI)
 ├── scripts/
-│   ├── download_data.py     # Dataset downloader
-│   ├── train_disease.py     # Disease model training
-│   ├── train_species.py     # Species model training
-│   └── convert_to_coreml.py # Core ML conversion
-├── logs/                    # TensorBoard logs
-├── requirements.txt         # Mac dependencies
-└── requirements-linux.txt   # Linux dependencies
+│   ├── train_quick.py      # Fast validation (~5 min)
+│   ├── train_full.py       # Production training (~2 hrs)
+│   ├── convert_to_coreml.py
+│   ├── collect_inaturalist.py
+│   ├── download_plantdoc.py
+│   └── fetch_plant_data.py
+├── models/                 # Trained models (gitignored)
+├── dataset/                # Training data (gitignored)
+└── database/               # Plant database utilities
 ```
 
 ## Quick Start
 
-### 1. Setup Environment
+### 1. Setup
 
 ```bash
-# Clone the repo
-git clone https://github.com/yourusername/plant-care-app.git
-cd plant-care-app
-
-# Create virtual environment
-python3 -m venv venv
+python -m venv venv
 source venv/bin/activate
-
-# Install dependencies
-# On Mac (M-series):
 pip install -r requirements.txt
-
-# On Linux:
-pip install -r requirements-linux.txt
 ```
 
-### 2. Download Data
+### 2. Collect Data
 
 ```bash
-# Download PlantVillage (disease detection)
-python scripts/download_data.py --dataset plantvillage
+# Download PlantDoc dataset (~2,500 images)
+python scripts/download_plantdoc.py
 
-# Download PlantNet info (species identification)
-python scripts/download_data.py --dataset plantnet
+# Collect from iNaturalist (optional, ~3,000+ images)
+python scripts/collect_inaturalist.py
+
+# Build plant taxonomy database
+python scripts/fetch_plant_data.py
 ```
 
-### 3. Train Models
+### 3. Train
 
 ```bash
-# Train disease detection (faster, start here)
-python scripts/train_disease.py
+# Quick test (5 epochs, validate dataset works)
+python scripts/train_quick.py
 
-# Train species identification (takes longer)
-python scripts/train_species.py --data-dir data/plantnet
+# Full training (40 epochs, production model)
+python scripts/train_full.py
 ```
 
-### 4. Convert to Core ML
+### 4. Convert & Deploy
 
 ```bash
-# Convert both models for iOS
+# Convert to CoreML for iOS
 python scripts/convert_to_coreml.py
+
+# Copy to iOS app
+cp models/leafnode_v1.mlmodel ios/LeafNode/LeafNode/Models/
 ```
 
-### 5. Integrate with iOS
+### 5. Build iOS App
 
-Copy the `.mlmodel` files from `models/` to your Xcode project.
+Open `ios/LeafNode/LeafNode.xcodeproj` in Xcode and run.
 
-## Training on Different Hardware
+## Model
 
-### Mac M-series (M1/M2/M3/M4)
+| Model | Architecture | Input | Target Accuracy |
+|-------|-------------|-------|-----------------|
+| Disease Detection | EfficientNetV2-S | 384x384 | 90%+ |
 
-Uses Metal for GPU acceleration. Training times:
-- Disease model: 1-2 hours
-- Species model: 4-8 hours
+### Target Categories
 
-```bash
-pip install tensorflow-metal
-```
+**Diseases**: Powdery mildew, root rot, leaf spot, rust, botrytis, anthracnose...
 
-### Linux with NVIDIA GPU
+**Pests**: Spider mites, mealybugs, aphids, scale, whiteflies, thrips...
 
-```bash
-pip install tensorflow[and-cuda]
-```
+**Environmental**: Overwatering, underwatering, sunburn, nutrient deficiency...
 
-### Linux CPU only (your Arch laptop)
+## Data Sources
 
-Will work but slower. Consider:
-- Reducing batch size: `--batch-size 16`
-- Using smaller backbone: `--backbone MobileNetV3Small`
-- Training fewer epochs initially: `--epochs 20`
+- [PlantDoc Dataset](https://github.com/pratikkayal/PlantDoc-Dataset) - CC-BY-SA
+- [iNaturalist](https://www.inaturalist.org/) - Research-grade observations
+- [POWO](https://powo.science.kew.org/) - Plant taxonomy (Kew Gardens)
+- [USDA Plants](https://plants.usda.gov/) - US plant database
 
-```bash
-# Faster training on CPU
-python scripts/train_disease.py --batch-size 16 --epochs 30
-```
+## Requirements
 
-### Intel Arc / NPU
+- Python 3.10+
+- TensorFlow 2.15+ (with Metal for Apple Silicon)
+- Xcode 15+
+- iOS 16+
 
-TensorFlow doesn't fully support Intel Arc yet. Options:
-1. Use CPU (slower but works)
-2. Use OpenVINO for Intel optimization (more setup)
-3. Train on cloud (Colab, Kaggle)
+## Hardware
 
-## Configuration
-
-Edit `configs/config.yaml` to customize:
-
-```yaml
-disease_model:
-  backbone: "EfficientNetB0"  # or MobileNetV3Large for speed
-  input_size: 224
-  training:
-    batch_size: 32
-    epochs: 50
-    learning_rate: 0.001
-```
-
-## Monitoring Training
-
-TensorBoard logs are saved to `logs/`. View them:
-
-```bash
-tensorboard --logdir logs
-```
-
-## Model Details
-
-### Disease Detection
-
-- **Backbone**: EfficientNetB0 (pretrained on ImageNet)
-- **Dataset**: PlantVillage (55,000 images, 38 classes)
-- **Classes**: Various diseases across 14 plant species
-- **Training**: Transfer learning with fine-tuning
-
-### Species Identification
-
-- **Backbone**: EfficientNetB2 (larger for harder task)
-- **Dataset**: PlantNet-300K subset
-- **Classes**: 100-300 species (configurable)
-- **Training**: Heavy augmentation, class balancing
-
-## iOS Integration
-
-After conversion, you'll have:
-- `DiseaseClassifier.mlmodel`
-- `SpeciesClassifier.mlmodel`
-
-Basic Swift usage:
-
-```swift
-import CoreML
-import Vision
-
-class PlantClassifier {
-    let diseaseModel = try! DiseaseClassifier()
-    let speciesModel = try! SpeciesClassifier()
-    
-    func classify(image: CGImage) -> (species: String, disease: String?) {
-        // Create Vision request
-        let request = VNCoreMLRequest(model: try! VNCoreMLModel(for: speciesModel.model))
-        
-        // Run inference
-        let handler = VNImageRequestHandler(cgImage: image)
-        try! handler.perform([request])
-        
-        // Get results
-        let results = request.results as! [VNClassificationObservation]
-        return (results[0].identifier, nil)
-    }
-}
-```
-
-## Contributing
-
-Contributions welcome! Areas where help is needed:
-
-- [ ] More plant species in training data
-- [ ] Better disease detection for rare diseases
-- [ ] Android port (TensorFlow Lite)
-- [ ] Translations for plant care database
-- [ ] Real-world testing and feedback
+Tested on:
+- Mac Mini M4 (training: ~10 min/epoch)
+- Apple Silicon Macs with Metal acceleration
 
 ## License
 
-GPL-3.0 - Keep it open source.
+MIT
 
-## Acknowledgments
+## Links
 
-- PlantVillage dataset (CC0)
-- PlantNet-300K dataset
-- TensorFlow and Core ML teams
+- [GitHub](https://github.com/MarcosAsh/leaf_node)
+- [Report Issues](https://github.com/MarcosAsh/leaf_node/issues)

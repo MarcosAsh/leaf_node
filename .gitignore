@@ -8,7 +8,9 @@ venv/
 
 # Data (too large for git)
 data/
+dataset/
 !data/.gitkeep
+!dataset/.gitkeep
 
 # Models (use Git LFS or Hugging Face)
 models/*.keras
